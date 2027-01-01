@@ -1,0 +1,58 @@
+name: Edge model checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: mlops/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: python -m pip install -r mlops/requirements.txt
+      - run: npm ci --ignore-scripts
+      - run: python -m pytest -q tests/test_reject.py
+      - run: npm run build
+      - run: npm test
+      - run: python -m scripts.check_release
+      - name: Summarize parity and latency
+        run: |
+          echo '### ONNX CPU vs WASM' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Smoke samples only. These do not measure field accuracy.' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+          cat results/parity.json >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cropsaathi-${{ github.sha }}
+          path: |
+            dist/
+            results/parity.json
+          retention-days: 14
+          if-no-files-found: error
+  production-probe:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m scripts.monitor
