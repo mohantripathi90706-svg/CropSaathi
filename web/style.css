@@ -147,6 +147,7 @@ html:lang(hi) :is(h2,legend){letter-spacing:normal}
   .language select{font-size:.885rem;padding:0 1.6rem 0 1.95rem;height:37px}.language .ico{left:.58rem;width:.98rem}.language .ico:last-child{right:.48rem}
   .actions{gap:.24rem}#menu{width:32px}.layout{gap:1.1rem;padding:1.85rem 0}
   main::before{background-size:auto 104%;background-position:22% top}
+  main::after{background:linear-gradient(110deg,#132511af,#0c23184d 73%),linear-gradient(0deg,transparent 61%,#3319042e)}
   .hero{padding:0 .4rem}.hero h1{font-size:clamp(2.55rem,11vw,3.65rem)}
   .hero p{margin:.8rem 0 .45rem;line-height:1.42;font-size:1.02rem;max-width:21rem}
   .tip-link{font-size:.91rem;gap:.48rem}.tip-link .ico{width:1.1rem}

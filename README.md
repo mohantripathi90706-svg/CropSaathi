@@ -4,11 +4,26 @@ CropSaathi classifies a single leaf photograph into one of [15 crop and health c
 
 ## [Open CropSaathi](https://cropsaathi.smoothghat4.chatgpt.site/)
 
+[![Edge model checks](https://github.com/mohantripathi90706-svg/CropSaathi/actions/workflows/edge-release.yml/badge.svg)](https://github.com/mohantripathi90706-svg/CropSaathi/actions/workflows/edge-release.yml)
+
 Choose a crop and photograph one leaf, or tap a sample to run a real prediction. Switch between English and Hindi from the header. The first check downloads about 28 MB. The photos stay on the device. Confirm a suspected disease with a local agricultural expert before acting.
 
 **Engineering tour** — [Release runbook](docs/operations.md) · [Model registry](mlops/model.json) · [Web inference](web/worker.mjs) · [Photo sources](web/credits.txt)
 
 The browser runs the matching ONNX export in a Web Worker. A reproducible build verifies the model and label hashes and packages the runtime. The release checks compare actual WASM output with Python ONNX Runtime. The production probe checks the deployed model and its dependencies without collecting user data.
+
+### Deployment checks
+
+| Gate | Evidence |
+| --- | --- |
+| Artifact identity | SHA-256 for the original 16.87 MB export and ordered class list |
+| Input parity | 7 cases checked against Python/Pillow, including wide and portrait inputs |
+| CPU and WebAssembly | 3/3 matching sample labels, largest absolute logit difference 2.87 × 10⁻⁶ or less in the initial release check |
+| Rejection | Wrong-crop, ambiguous, low-confidence and near-blank inputs |
+| Continuous integration | Every PR and push to main builds a tested, downloadable static bundle and parity report |
+| Production health | Weekly scheduled asset checks and an on-demand probe |
+
+These are regression checks. The demo images may have appeared in training. Review the [workflow](.github/workflows/edge-release.yml) and the [deployment guide](docs/operations.md) for promotion and rollback.
 
 ## Results and evidence
 

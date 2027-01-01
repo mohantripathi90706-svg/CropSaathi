@@ -41,3 +41,33 @@ test('cache version identifies the app shell even when the host appends a script
   const html=fs.readFileSync('dist/index.html','utf8').replace('</body>','<script></script></body>')
   assert(html.includes('name="crop-release" content="'+version+'"'))
 })
+
+test('packaged worker reports progress, withholds weak inputs, and returns a live prediction',async()=>{
+  const {Worker}=await import('node:worker_threads')
+  const worker=new Worker(new URL('./worker_harness.mjs',import.meta.url))
+  async function scan(image,crop){
+    return new Promise((resolve,reject)=>{
+      const progress=[]
+      const listener=message=>{
+        if(message.progress!=null){progress.push(message.progress);return}
+        worker.off('message',listener)
+        if(message.error)reject(Error(message.error))
+        else resolve({...message.result,progress})
+      }
+      worker.on('message',listener)
+      worker.once('error',reject)
+      worker.postMessage({spec,image,crop})
+    })
+  }
+  try{
+    const pixels=new Uint8ClampedArray(224*224*4)
+    const image={data:pixels,width:224,height:224}
+    assert.equal((await scan(image,'maize')).status,'blank')
+    for(let i=0;i<pixels.length;i++)pixels[i]=(11*i+3)%256
+    const r=await scan(image,'maize')
+    assert(Number.isFinite(r.elapsed))
+    assert(r.progress.includes(95))
+    assert(['ok','close_call','low_confidence','crop_mismatch'].includes(r.status))
+    assert.equal((await scan(image,'maize')).status,r.status)
+  }finally{await worker.terminate()}
+})

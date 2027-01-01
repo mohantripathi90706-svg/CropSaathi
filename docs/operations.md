@@ -43,6 +43,10 @@ The builder downloads the 16.87 MB pinned export when missing. Set CROPSAATHI_MO
 - The release check loads the actual packaged model in Python CPU and Node with ONNX Runtime Web's WASM provider. It checks the input and output contracts, 7 preprocessing cases (max error below 1e-6), 3 expected top labels, wrong-crop rejection and logit differences below 1e-4. See results/parity.json for the local report. Latency is a single forward pass per sample on the runner, excluding download and image processing.
 - The three demonstration photos come from PlantVillage. They may overlap with training. They are regression fixtures, not an independent evaluation set. There is no labeled rice fixture in this release. Field tests and calibration still require independently labeled images from different locations and devices.
 
+## CI and artifacts
+
+[Edge model checks](https://github.com/mohantripathi90706-svg/CropSaathi/actions/workflows/edge-release.yml) runs on pull requests and pushes to main. It has read-only contents permission. Each successful verification uploads the static bundle and parity report as a commit-specific artifact for 14 days. The weekly job probes the live app each Monday at 04:23 UTC. Run both jobs from **Actions → Edge model checks → Run workflow**. Failed jobs are visible under Actions. The deployment itself requires a deliberate promotion.
+
 ## Promote, monitor and roll back
 
 Review the test report before promoting a release. The deployable files are in dist/. Hosting is independent of GitHub. Updating main does not replace the public app automatically. Deploy the tested static bundle over HTTPS with JavaScript MIME types for .mjs and application/wasm for .wasm. A portable alternative is `docker build -t cropsaathi:1.0.0 .` followed by `docker run --rm -p 8080:8080 cropsaathi:1.0.0`.
