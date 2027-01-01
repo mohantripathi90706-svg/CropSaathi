@@ -12,6 +12,20 @@ Choose a crop and photograph one leaf, or tap a sample to run a real prediction.
 
 The browser runs the matching ONNX export in a Web Worker. A reproducible build verifies the model and label hashes and packages the runtime. The release checks compare actual WASM output with Python ONNX Runtime. The production probe checks the deployed model and its dependencies without collecting user data.
 
+### GPU training candidate · v2
+
+The [Kaggle notebook](training/CropSaathi-v2-Kaggle-GPU.ipynb) trains MobileNetV3-Large on 59 crop and condition labels plus an unrelated-photo class. It uses a single CUDA GPU and stops early if no GPU is available. The current production app remains on v1. No accuracy figures from v1 apply to this candidate.
+
+Of the 19 crops, blueberry, orange, raspberry, soybean and squash have only a single label each. They are excluded from diagnostic answers. Known source IDs and derived images are grouped before splitting. Some datasets lack complete subject metadata. The notebook records validation macro F1, acceptance coverage, class-level support, and an independent non-crop stress test. These checks cannot establish field performance.
+
+In Kaggle enable Internet and a GPU, then use **Save Version → Save & Run All**. When a run finishes, download its review ZIP and inspect it with the pinned dependencies from `mlops/requirements.txt`.
+
+```bash
+python -m scripts.audit_candidate CropSaathi-v2-review.zip
+```
+
+The audit verifies the exported graph, dataset report, labels, care text and integrity of the package before review. It never promotes a model. Confirm data and model licences, collect independent farm photos, review unreliable classes and verify the advice with local agricultural experts before deployment.
+
 ### Deployment checks
 
 | Gate | Evidence |
