@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#174b32">
+  <meta name="description" content="Check a maize, potato, rice or tomato leaf for possible signs of disease. CropSaathi works in your browser, in Hindi and English.">
+  <title>CropSaathi · Leaf health check</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="preload" href="./img/farm.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><!-- icons --></svg>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="./mark.svg" alt="">CropSaathi</a>
+    <nav id="navigation">
+      <button class="current" id="home" data-hi="पत्ता जाँचें">Leaf check</button>
+      <button data-open="history"><span data-hi="पिछली जाँचें">My checks</span></button>
+      <button data-open="guide" data-hi="कैसे काम करता है">How it works</button>
+      <button data-open="about" data-hi="परियोजना">About</button>
+    </nav>
+    <div class="actions">
+      <label class="language">
+        <svg class="ico"><use href="#i-globe"/></svg>
+        <select aria-label="Language / भाषा" id="language">
+          <option value="en">English</option><option value="hi">हिन्दी</option>
+        </select><svg class="ico"><use href="#i-chevron-down"/></svg>
+      </label>
+      <button class="bare" id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap layout">
+    <section class="hero">
+      <h1><span data-hi="अपनी फ़सल की">Check your</span><br><span data-hi="सेहत ">crop’s </span><em data-hi="जाँचें">health</em><span class="period" data-hi="।">.</span></h1>
+      <p data-hi="मक्का, आलू, धान या टमाटर के एक पत्ते की साफ़ फ़ोटो से बीमारी के संकेत पहचानें।">Spot signs of disease in maize, potato, rice and tomato with a single leaf photo.</p>
+      <button class="tip-link" data-open="tips"><svg class="ico"><use href="#i-book-open"/></svg><span data-hi="अच्छी फ़ोटो कैसे लें">How to take a good photo</span></button>
+    </section>
+    <section class="card" id="checker" aria-label="CropSaathi" tabindex="-1">
+      <div id="form">
+        <fieldset>
+          <legend><b class="number">1</b><span data-hi="अपनी फ़सल चुनें">Choose your crop</span></legend>
+          <div class="crops">
+            <label><input type="radio" name="crop" value="maize"><img alt="" src="./img/maize.webp"><span data-hi="मक्का">Maize</span></label>
+            <label><input type="radio" name="crop" value="potato"><img alt="" src="./img/potato.webp"><span data-hi="आलू">Potato</span></label>
+            <label><input type="radio" name="crop" value="rice"><img alt="" src="./img/rice.webp"><span data-hi="धान">Rice</span></label>
+            <label><input type="radio" name="crop" value="tomato"><img alt="" src="./img/tomato.webp"><span data-hi="टमाटर">Tomato</span></label>
+          </div>
+        </fieldset>
+        <h2><b class="number">2</b><span data-hi="एक पत्ते की फ़ोटो जोड़ें">Add a leaf photo</span></h2>
+        <input hidden type="file" id="file" accept="image/jpeg,image/png,image/webp">
+        <input hidden type="file" id="capture" accept="image/*" capture="environment">
+        <div id="drop">
+          <div class="empty">
+            <svg class="upload-icon ico"><use href="#i-cloud-upload"/></svg>
+            <strong data-hi="पत्ते की फ़ोटो यहाँ छोड़ें">Drop your leaf photo here</strong>
+            <small data-hi="JPG, PNG या WebP · अधिकतम 15 MB">JPG, PNG or WebP · Up to 15 MB</small>
+          </div>
+          <div class="buttons">
+            <button id="camera" class="primary"><svg class="ico"><use href="#i-camera"/></svg><span data-hi="फ़ोटो लें">Take photo</span></button>
+            <button id="choose" class="secondary"><svg class="ico"><use href="#i-image"/></svg><span data-hi="फ़ोटो चुनें">Upload photo</span></button>
+          </div>
+        </div>
+        <div id="photo" hidden>
+          <div class="preview"><img id="preview" alt="Leaf"><button class="bare" id="remove" aria-label="Remove photo / फ़ोटो हटाएँ"><svg class="ico"><use href="#i-x"/></svg></button></div>
+          <button class="primary wide" id="analyze"><svg class="ico"><use href="#i-scan-line"/></svg><span data-hi="पत्ता जाँचें">Check leaf</span></button>
+        </div>
+        <p id="warning" role="alert" hidden></p>
+        <div id="samples">
+          <span><span data-hi="फ़ोटो नहीं है?">No photo?</span> <strong data-hi="नमूना चुनें">Try a sample</strong></span>
+          <div>
+            <button data-sample="healthy" aria-label="Sample tomato leaf / टमाटर"><img src="./img/healthy.jpg" alt=""></button>
+            <button data-sample="blight" aria-label="Sample potato leaf / आलू"><img src="./img/blight.jpg" alt=""></button>
+            <button data-sample="rust" aria-label="Sample maize leaf / मक्का"><img src="./img/rust.jpg" alt=""></button>
+          </div>
+        </div>
+      </div>
+      <div id="busy" hidden role="status">
+        <div class="spin"></div>
+        <h2 data-hi="पत्ते की जाँच हो रही है">Checking your leaf</h2>
+        <p id="stage"></p><progress id="progress" max="100"></progress>
+        <button class="secondary" id="cancel" data-hi="रद्द करें">Cancel</button>
+      </div>
+      <div id="result" hidden aria-live="polite">
+        <div class="result-head"><img id="resultPhoto" alt=""><span id="resultCrop"></span></div>
+        <h2 id="verdict"></h2><p id="score"></p><p id="explain"></p>
+        <p class="notice" data-hi="यह शुरुआती अनुमान है। इलाज या छिड़काव से पहले स्थानीय कृषि विशेषज्ञ से पुष्टि करें।">This is a preliminary check. Ask a local agricultural expert to confirm before treating your crop.</p>
+        <p id="runtime"></p>
+        <button class="primary wide" id="reset"><svg class="ico"><use href="#i-scan-line"/></svg><span data-hi="दूसरा पत्ता जाँचें">Check another leaf</span></button>
+        <button class="link" id="edit" data-hi="फ़सल या फ़ोटो बदलें">Change crop or photo</button>
+      </div>
+      <div class="privacy"><svg class="ico"><use href="#i-lock-keyhole"/></svg><span data-hi="आपकी फ़ोटो आपके डिवाइस पर ही रहती है">Your photo stays on this device</span></div>
+      <noscript>Enable JavaScript to check a leaf.</noscript>
+    </section>
+  </div>
+</main>
+<dialog id="modal" aria-labelledby="title">
+  <div class="modal-top"><h2 id="title"></h2><button id="close" class="bare" aria-label="Close / बंद करें"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div id="body"></div>
+</dialog>
+<template id="cam">
+  <video playsinline muted autoplay></video>
+  <p role="status"></p>
+  <button id="snap" class="primary wide" disabled><svg class="ico"><use href="#i-camera"/></svg><span></span></button>
+</template>
+</body></html>

@@ -32,3 +32,6 @@ results/
 *.jpeg
 *.png
 *.csv
+node_modules/
+dist/
+!web/img/*.jpg

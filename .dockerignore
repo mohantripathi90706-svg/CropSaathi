@@ -1,0 +1,13 @@
+*
+!web/
+!web/**
+!configs/
+!configs/config.py
+!data/
+!data/labels.json
+!scripts/
+!scripts/build_web.py
+!mlops/
+!mlops/model.json
+!mlops/nginx.conf
+!package*.json

@@ -2,6 +2,14 @@
 
 CropSaathi classifies a single leaf photograph into one of [15 crop and health categories](data/labels.json) across maize, potato, rice and tomato. It runs locally with ONNX Runtime's CPU provider. The model assigns one label to the whole image and cannot locate lesions or diagnose multiple diseases.
 
+## [Open CropSaathi](https://cropsaathi.smoothghat4.chatgpt.site/)
+
+Choose a crop and photograph one leaf, or tap a sample to run a real prediction. Switch between English and Hindi from the header. The first check downloads about 28 MB. The photos stay on the device. Confirm a suspected disease with a local agricultural expert before acting.
+
+**Engineering tour** — [Release runbook](docs/operations.md) · [Model registry](mlops/model.json) · [Web inference](web/worker.mjs) · [Photo sources](web/credits.txt)
+
+The browser runs the matching ONNX export in a Web Worker. A reproducible build verifies the model and label hashes and packages the runtime. The release checks compare actual WASM output with Python ONNX Runtime. The production probe checks the deployed model and its dependencies without collecting user data.
+
 ## Results and evidence
 
 | Historical test metric | Value |
@@ -31,7 +39,7 @@ python -m venv .venv
 python -m pip install -r requirements-edge.txt
 ```
 
-The trained files are stored separately. Create a local `models/` folder and place the original `crop_disease_model.onnx` there. Keep the bundled label order unchanged. Replace `leaf.jpg` with your image path.
+The trained files are stored separately. Run `python -c "from scripts.build_web import prepare_model; print(prepare_model())"` to retrieve and verify the pinned ONNX export, or place the original `crop_disease_model.onnx` in `models/`. Keep the bundled label order unchanged. Replace `leaf.jpg` with your image path.
 
 ```powershell
 python -m src.cropsaathi.inference leaf.jpg

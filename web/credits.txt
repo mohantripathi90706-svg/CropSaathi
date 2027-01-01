@@ -1,0 +1,38 @@
+CropSaathi • Photographs and software
+
+Photography with the Unsplash License (https://unsplash.com/license)
+Photos were resized or cropped for display.
+farm.webp — Timur Kozmenko
+https://unsplash.com/photos/aerial-photography-of-green-rice-field-during-sunrise-yJw24vLHCuo
+
+maize.webp — Marek Studzinski
+https://unsplash.com/photos/a-close-up-of-a-corn-on-the-cob-xcYI-yS4uwE
+
+potato.webp — Ignat Kushnarev
+https://unsplash.com/photos/a-pile-of-fresh-earthy-potatoes-yQlVMLwDIgY
+
+rice.webp — jason hu
+https://unsplash.com/photos/golden-rice-stalks-in-green-field-ZhS85Uh_Ugg
+
+tomato.webp — Yen Vu - 烟雨
+https://unsplash.com/photos/a-close-up-view-of-ripe-red-tomatoes-on-the-vine-SQradAOTipA
+
+Unmodified PlantVillage example images (Hughes & Salathé, PlantVillage.
+See also Mohanty, Hughes & Salathé, 2016. doi:10.3389/fpls.2016.01419).
+Creative Commons Attribution-ShareAlike 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
+https://github.com/spMohanty/PlantVillage-Dataset/blob/master/README_HF.md
+
+rust.jpg
+https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Corn_(maize)___Common_rust_/RS_Rust%201567.JPG
+healthy.jpg
+https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Tomato___healthy/000146ff-92a4-4db6-90ad-8fce2ae4fddd___GH_HL%20Leaf%20259.1.JPG
+blight.jpg
+https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/master/raw/color/Potato___Early_blight/0182e991-97f0-4805-a1f7-6e1b4306d518___RS_Early.B%207015.JPG
+
+Model: Mohan Tripathi, Crop_Disease_Predictor_Ananta (MIT)
+https://github.com/mohantripathi90706-svg/Crop_Disease_Predictor_Ananta
+Runtime: ONNX Runtime Web (MIT).
+Icons: Lucide (ISC and MIT). Fonts: Fraunces, DM Sans and Noto Sans Devanagari (OFL).
+For notices see licenses/onnxruntime.txt, licenses/model.txt, licenses/lucide.txt,
+licenses/fraunces.txt, licenses/dm-sans.txt and licenses/noto-sans-devanagari.txt.

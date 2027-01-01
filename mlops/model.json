@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "architecture": "MobileNetV3-Large",
+  "url": "https://raw.githubusercontent.com/mohantripathi90706-svg/Crop_Disease_Predictor_Ananta/8686995f0b630a0753d3f4cf33b62176010c2a35/mohan_model.onnx",
+  "sha256": "7ab650593758642e3e9d852eeec8a8f2fad9c44e245ef4b8b1712215f5eb42f2",
+  "bytes": 16874988,
+  "labels_sha256": "ef140866b98514788600122ff34af7b6000f4cdc7884b2c86743444e9fc0eac8",
+  "runtime": "1.22.0",
+  "samples": [
+    {"image":"healthy","crop":"tomato","expected":"tomato_healthy"},
+    {"image":"blight","crop":"potato","expected":"potato_early_blight"},
+    {"image":"rust","crop":"maize","expected":"maize_common_rust"}
+  ]
+}
